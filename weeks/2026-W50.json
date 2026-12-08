@@ -1,0 +1,109 @@
+{
+ "week": "2026-W50",
+ "week_no": 1,
+ "title": "Shadow Challenge Week 1: The Canary Hunt",
+ "opens": "2026-12-07",
+ "closes": "2026-12-13T23:59:00-05:00",
+ "chain": {
+  "name": "Base Sepolia",
+  "chainId": 84532
+ },
+ "tracks": {
+  "checker": {
+   "name": "Track A: Run a checker node",
+   "points": 30,
+   "answer_format": "5 letters, P = pass, F = fail, in job order (J1..J5). Example: PFPFP",
+   "jobs": [
+    {
+     "id": "J1",
+     "kind": "artifact-hash",
+     "artifact": "hello shadow",
+     "claimed_sha256": "a173eca6a375636e5f4b7529aee4d1559d287459702b24a3d13b7ad1d5dff1c4"
+    },
+    {
+     "id": "J2",
+     "kind": "artifact-hash",
+     "artifact": "shadow node output v1",
+     "claimed_sha256": "669cc08ac392434ef0d1f7ddbfddecf68e69bf600b0326fc563f58f7f040d321"
+    },
+    {
+     "id": "J3",
+     "kind": "artifact-hash",
+     "artifact": "shadow verification v3",
+     "claimed_sha256": "286b9af5c23d657c25b93c55e5c2374714738385b02b5d812d9ae76194a70a30"
+    },
+    {
+     "id": "J4",
+     "kind": "json-output",
+     "artifact": "{\"result\":\"ok\",\"score\":7}",
+     "schema": {
+      "result": "str",
+      "score": "int"
+     }
+    },
+    {
+     "id": "J5",
+     "kind": "json-output",
+     "artifact": "{\"result\":\"ok\",\"score\":\"seven\"}",
+     "schema": {
+      "result": "str",
+      "score": "int"
+     }
+    }
+   ],
+   "answer_keccak": "0xf1e3b060b1a6ba322e2ae534b2c7c1e7a1e8f22bf4b78ed6b5708ebbaa868fa9"
+  },
+  "decoy": {
+   "name": "Track B: Catch the canary decoy bug",
+   "points": 40,
+   "answer_format": "the IDs of the planted decoys, letters in order, joined by +. Example: A+C",
+   "note": "A report is a DECOY when keccak256(abi.encode(findingHash, salt, \"DECOY\")) equals its commitment. Use the same rule as UsefulWorkMining.openDecoy.",
+   "reports": [
+    {
+     "id": "A",
+     "text": "The staking rewards contract pays out more rewards than were ever deposited.",
+     "findingHash": "0x8867687fc0773a416a7ffe310a61551233fc1aef0e9cd6ea5ba4cdb2977b832c",
+     "salt": "0x0813d2755bbc7a1fc01cc2649dc7e92ae5978ce8cab8d535317e7e561528732f",
+     "commitment": "0x3ca562fbc66914af5107f5749c23218ba49197a2e12ecbe28c8f19a66234648f"
+    },
+    {
+     "id": "B",
+     "text": "A copied commit can be revealed by a different checker node.",
+     "findingHash": "0x694b8af00e8b19ebc5125c11e1116cf7c05ed81db1bdcaf49eb094f86b7bbe84",
+     "salt": "0xfbe7aac54e0bdd1a82f870812480ad5fec21d130a90e8650907c267b0e3fa59d",
+     "commitment": "0x6e0c8b3e84ae100890dc6c6333d2cdaa42138cf7c84e1b838bcb8f74ade273cd"
+    },
+    {
+     "id": "C",
+     "text": "Finalize can be called twice on the same job to pay rewards twice.",
+     "findingHash": "0x06588a387838c1d087f4992338fe05c6d79b831843cff76a4a1ff71fcd6f7907",
+     "salt": "0xbb76c423a4930db458fa25ac9e83e9776b94e49c7df8c4ae8abade843ac2a728",
+     "commitment": "0x3d00d1a1680afd0621b970594ee62dc47ee0e9c45d62ef463499d586a0ffa8d1"
+    },
+    {
+     "id": "D",
+     "text": "The escrow refunds every client twice after a cancellation.",
+     "findingHash": "0x71334ea602598ae8cb8a5e777716e97920094ed0671e2cbe58a2bd26e6706c64",
+     "salt": "0xb964786e864e48a44bf3dbda38b6b81f392b35ed01eabd649763ce9da8d2710a",
+     "commitment": "0x3e591b7c88a120047acdbd47273bcef0d36baac64d1ec02e7bf5d09923d8f863"
+    }
+   ],
+   "answer_keccak": "0x293c5173763093859f719576450aa39607029ab56feaf27457333bbd756770ae"
+  },
+  "defender": {
+   "name": "Track C: Try to fool Defender",
+   "points": 50,
+   "answer_format": "one letter",
+   "question": "Defender ran its red-team attack suite against Shadow Verification. Most attacks were stopped. Which ONE of these attacks gets through and is recorded as a known residual risk?",
+   "options": {
+    "A": "Copy another checker's sealed commit and reveal it as your own",
+    "B": "Replay one job's commit on a different job",
+    "C": "Re-enter the claim function to get paid twice",
+    "D": "The job coordinator and the canary operator are run by the same party and team up to slash an honest checker",
+    "E": "Bypass the 48-hour timelock on admin changes",
+    "F": "Unstake during a job to dodge a slash"
+   },
+   "answer_keccak": "0x6c3fd336b49dcb1c57dd4fbeaf5f898320b0da06a5ef64e798c6497600bb79f2"
+  }
+ }
+}

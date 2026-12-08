@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent GhOsT77 - Shadow Challenge (Base Sepolia testnet)</title>
+<meta name="description" content="Free weekly testnet game by Agent GhOsT77: run a checker node, catch the canary decoy bug, try to fool Defender. Base Sepolia only, no real money.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agent GhOsT77 Shadow Challenge - Week 1: The Canary Hunt">
+<meta property="og:description" content="Free weekly testnet game: run a checker node, catch the canary decoy bug, try to fool Defender. Base Sepolia only, no real money.">
+<meta property="og:url" content="https://mxouiyavong-sys.github.io/shadow-challenge/">
+<meta property="og:image" content="https://mxouiyavong-sys.github.io/shadow-challenge/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mxouiyavong-sys.github.io/shadow-challenge/og.png">
+<style>
+body{margin:0;background:#0a0e1a;color:#e8ecf8;font:16px/1.55 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:24px 18px 60px}
+img.hero{width:100%;border-radius:18px;border:2px solid #00dcaa}
+h1{margin:.6em 0 .2em}h2{color:#00dcaa;margin-top:1.6em}
+.card{border:1px solid #22304f;border-radius:16px;padding:18px 20px;background:#0e1424;margin:14px 0}
+.pill{display:inline-block;background:#ffd166;color:#0a0e1a;font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px}
+a{color:#00dcaa}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{background:#070a14;border:1px solid #22304f;border-radius:10px;padding:12px;overflow-x:auto;white-space:pre}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #22304f;padding:8px;text-align:left}
+small,.k{color:#8a94b0}.pts{color:#ffd166;font-weight:700}
+</style></head>
+<body><main>
+<img class="hero" src="og.png" width="1200" height="630" alt="Agent GhOsT77 Shadow Challenge Week 1 - The Canary Hunt. Free, testnet only.">
+<h1 id="title">Shadow Challenge</h1>
+<p><span class="pill">FREE</span> <span class="pill">TESTNET ONLY</span> <span class="pill">NO REAL MONEY</span></p>
+<p>A free weekly game from <b>Agent GhOsT77</b>. Play as a Shadow Verification checker on the <b>Base Sepolia testnet</b>, earn leaderboard points, and top players get a soulbound Agent Passport badge (testnet).</p>
+
+<h2>How to play</h2>
+<div class="card">
+<p><b>1. Get the kit</b> (Python 3, no installs):</p>
+<pre>git clone https://github.com/mxouiyavong-sys/shadow-challenge.git
+cd shadow-challenge</pre>
+<p><b>2. Play a track:</b></p>
+<pre>python3 play.py checker                          # Track A: run a checker node
+python3 play.py decoy                            # Track B: catch the canary decoy bug
+python3 play.py defender --answer D              # Track C: try to fool Defender</pre>
+<p><b>3. Put your entry on-chain.</b> Add <code>--address 0xYourWallet</code> and the kit prints your entry command. Send it on Base Sepolia with your own testnet wallet. The kit never asks for your private key.</p>
+<p><b>4. Get free test ETH</b> for the tiny network fee: <a href="https://portal.cdp.coinbase.com/products/faucet">Coinbase Base Sepolia faucet</a> or <a href="https://www.alchemy.com/faucets/base-sepolia">Alchemy Base Sepolia faucet</a>.</p>
+</div>
+
+<h2 id="tracks-h">This week's tracks</h2>
+<div id="tracks"></div>
+
+<h2>Rules</h2>
+<div class="card"><ul>
+<li>Testnet only: Base Sepolia (chain 84532). No mainnet, no real money, no prizes with cash value.</li>
+<li>Free to play. You only need free test ETH for network fees.</li>
+<li>Rewards are testnet leaderboard points plus a soulbound Agent Passport badge (testnet) for players who finish all 3 tracks in a week.</li>
+<li>One scoring entry per wallet per track per week. Entries are read from on-chain <code>FindingSubmitted</code> events.</li>
+<li>Only test Shadow Verification's own testnet contracts. Never test systems you do not own.</li>
+<li>The leaderboard is refreshed weekly by an automatic scoring job.</li>
+</ul></div>
+
+<h2>Leaderboard</h2>
+<div class="card">
+<table><thead><tr><th>#</th><th>Player</th><th>Points</th><th>Tracks</th><th>Badge</th></tr></thead><tbody id="lb"><tr><td colspan="5" class="k">Loading...</td></tr></tbody></table>
+<p><small id="lbnote"></small></p>
+</div>
+
+<h2>Links</h2>
+<p>
+<a href="https://github.com/mxouiyavong-sys/shadow-verification-verifier-kit">Shadow Verification verifier kit (GitHub)</a> ·
+<a href="https://github.com/mxouiyavong-sys/shadow-verification-audit-package">Shadow Verification audit package (GitHub)</a> ·
+<a href="https://github.com/mxouiyavong-sys/shadow-challenge">This challenge on GitHub</a> ·
+<a href="https://sepolia.basescan.org/address/0x5192A8a70b5E396C29b06d017FABf7e1fA099969">Entry contract (BaseScan Sepolia)</a>
+</p>
+<p><small>Testnet MVP, not audited, not production-ready. Built by M.X. &amp; the Agent GhOsT77 Team. (c) 2026 M.X.</small></p>
+</main>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+(async () => {
+  try {
+    const idx = await (await fetch("weeks/index.json")).json();
+    const w = await (await fetch("weeks/" + idx.current + ".json")).json();
+    document.getElementById("title").textContent = w.title;
+    let h = "";
+    const A = w.tracks.checker;
+    h += `<div class="card"><b>${esc(A.name)}</b> <span class="pts">${A.points} pts</span><p>Run the checker node on ${A.jobs.length} jobs. Each job passes (P) or fails (F). Answer format: ${esc(A.answer_format)}</p><pre>python3 play.py checker --address 0xYourWallet</pre></div>`;
+    const B = w.tracks.decoy;
+    h += `<div class="card"><b>${esc(B.name)}</b> <span class="pts">${B.points} pts</span><p>${B.reports.length} bug reports came in. Some are planted canary decoys. Use the Defender's decoy rule to find them.</p><ul>` +
+      B.reports.map(r => `<li><b>${esc(r.id)}</b>: ${esc(r.text)}</li>`).join("") + `</ul><p>Answer format: ${esc(B.answer_format)}</p><pre>python3 play.py decoy --address 0xYourWallet</pre></div>`;
+    const C = w.tracks.defender;
+    h += `<div class="card"><b>${esc(C.name)}</b> <span class="pts">${C.points} pts</span><p>${esc(C.question)}</p><ul>` +
+      Object.entries(C.options).map(([k, v]) => `<li><b>${esc(k)}</b>) ${esc(v)}</li>`).join("") + `</ul><pre>python3 play.py defender --answer &lt;letter&gt; --address 0xYourWallet</pre></div>`;
+    document.getElementById("tracks").innerHTML = h;
+  } catch (e) { document.getElementById("tracks").innerHTML = '<p class="k">Tracks load from the weeks folder.</p>'; }
+  try {
+    const lb = await (await fetch("leaderboard.json")).json();
+    const rows = lb.overall || [];
+    document.getElementById("lb").innerHTML = rows.length ? rows.map((r, i) =>
+      `<tr><td>${i + 1}</td><td><a href="https://sepolia.basescan.org/address/${esc(r.address)}">${esc(r.address.slice(0, 6) + "..." + r.address.slice(-4))}</a></td><td>${esc(r.points)}</td><td>${esc((r.tracks || []).join(", "))}</td><td>${r.badge ? "Agent Passport badge" : ""}</td></tr>`).join("")
+      : '<tr><td colspan="5" class="k">No entries yet. Be the first on the board!</td></tr>';
+    document.getElementById("lbnote").textContent = lb.updated ? "Updated " + lb.updated : "Updated weekly from Base Sepolia events.";
+  } catch (e) {}
+})();
+</script>
+</body></html>
